@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/base :: base}">
+    <div th:fragment="content">
+        <h1>¡Bienvenido, <span th:text="${username}"></span>!</h1>
+        <p>Tu rol(es): <span th:text="${roles}"></span></p>
+
+        <div class="mt-4">
+            <a th:href="@{/usuarios}" class="btn btn-primary me-2">Usuarios</a>
+            <a th:href="@{/roles}" class="btn btn-secondary me-2">Roles</a>
+            <a th:href="@{/reportes}" class="btn btn-success me-2">Reportes</a>
+            <a th:href="@{/consultas}" class="btn btn-info">Consultas</a>
+        </div>
+    </div>
+</html>

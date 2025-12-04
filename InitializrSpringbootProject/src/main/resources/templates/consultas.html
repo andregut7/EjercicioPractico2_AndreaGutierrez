@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/base :: base">
+<div th:fragment="content">
+    <h2>🔍 Consultas del Sistema</h2>
+    <p class="text-muted">Realiza búsquedas y consultas personalizadas</p>
+    
+    <!-- Formulario de búsqueda -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Buscar Usuarios</h5>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/consultas}" method="get">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Buscar por nombre o email</label>
+                        <input type="text" class="form-control" name="busqueda" 
+                               th:value="${busqueda}" placeholder="Escribe nombre o email...">
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Filtrar por rol</label>
+                        <select class="form-select" name="rolId">
+                            <option value="">Todos los roles</option>
+                            <option th:each="rol : ${roles}" 
+                                    th:value="${rol.id}" 
+                                    th:text="${rol.nombre}"
+                                    th:selected="${rolId != null && rolId == rol.id}">ADMIN</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Resultados de la búsqueda -->
+    <div class="card mb-4" th:if="${usuarios != null && !usuarios.empty}">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Resultados de la Búsqueda (<span th:text="${usuarios.size()}">0</span> usuarios encontrados)</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="usuario : ${usuarios}">
+                            <td th:text="${usuario.id}">1</td>
+                            <td th:text="${usuario.nombre}">Carlos</td>
+                            <td th:text="${usuario.apellido}">Ramirez</td>
+                            <td th:text="${usuario.email}">carlos@correo.com</td>
+                            <td>
+                                <span class="badge bg-info" th:text="${usuario.rol.nombre}">ADMIN</span>
+                            </td>
+                            <td>
+                                <span class="badge" 
+                                      th:classappend="${usuario.activo ? 'bg-success' : 'bg-danger'}"
+                                      th:text="${usuario.activo ? 'Activo' : 'Inactivo'}">Activo</span>
+                            </td>
+                            <td>
+                                <a th:href="@{/usuarios/detalle/{id}(id=${usuario.id})}" 
+                                   class="btn btn-sm btn-info">Ver</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mensaje cuando no hay resultados -->
+    <div class="alert alert-warning" th:if="${usuarios != null && usuarios.empty}">
+        <strong>No se encontraron resultados</strong> para los criterios de búsqueda.
+    </div>
+    
+    <!-- Consultas predefinidas -->
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Consultas Rápidas</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <a th:href="@{/consultas?tipo=activos}" class="btn btn-outline-success w-100">
+                        ✓ Ver Usuarios Activos
+                    </a>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <a th:href="@{/consultas?tipo=inactivos}" class="btn btn-outline-danger w-100">
+                        ✗ Ver Usuarios Inactivos
+                    </a>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <a th:href="@{/consultas?tipo=recientes}" class="btn btn-outline-info w-100">
+                        🕐 Registros Recientes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/base :: base">
+<div th:fragment="content">
+    <h2>📊 Reportes del Sistema</h2>
+    <p class="text-muted">Estadísticas y reportes de usuarios y roles</p>
+    
+    <!-- Tarjetas de estadísticas -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Usuarios</h5>
+                    <h2 th:text="${totalUsuarios ?: 0}">0</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Usuarios Activos</h5>
+                    <h2 th:text="${usuariosActivos ?: 0}">0</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Usuarios Inactivos</h5>
+                    <h2 th:text="${usuariosInactivos ?: 0}">0</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Roles</h5>
+                    <h2 th:text="${totalRoles ?: 0}">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reporte de usuarios por rol -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Usuarios por Rol</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Rol</th>
+                        <th>Descripción</th>
+                        <th>Cantidad de Usuarios</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="rol : ${roles}">
+                        <td><span class="badge bg-primary" th:text="${rol.nombre}">ADMIN</span></td>
+                        <td th:text="${rol.descripcion}">Administrador del sistema</td>
+                        <td>
+                            <strong th:text="${rol.usuarios != null ? rol.usuarios.size() : 0}">0</strong> usuarios
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Últimos usuarios registrados -->
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Últimos Usuarios Registrados</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Fecha de Registro</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="usuario : ${ultimosUsuarios}">
+                        <td th:text="${usuario.id}">1</td>
+                        <td th:text="${usuario.nombre + ' ' + usuario.apellido}">Juan Pérez</td>
+                        <td th:text="${usuario.email}">juan@correo.com</td>
+                        <td>
+                            <span class="badge bg-info" th:text="${usuario.rol.nombre}">ADMIN</span>
+                        </td>
+                        <td th:text="${#temporals.format(usuario.fechaCreacion, 'dd/MM/yyyy HH:mm')}">01/12/2025 10:30</td>
+                        <td>
+                            <span class="badge" 
+                                  th:classappend="${usuario.activo ? 'bg-success' : 'bg-danger'}"
+                                  th:text="${usuario.activo ? 'Activo' : 'Inactivo'}">Activo</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</html>

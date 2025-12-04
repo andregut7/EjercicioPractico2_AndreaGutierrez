@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/base :: base">
+<div th:fragment="content">
+    <h2>Detalle Usuario</h2>
+    <table class="table table-bordered">
+        <tr><th>ID</th><td th:text="${usuario.id}"></td></tr>
+        <tr><th>Nombre</th><td th:text="${usuario.nombre}"></td></tr>
+        <tr><th>Apellido</th><td th:text="${usuario.apellido}"></td></tr>
+        <tr><th>Email</th><td th:text="${usuario.email}"></td></tr>
+        <tr><th>Rol</th><td th:text="${usuario.rol.nombre}"></td></tr>
+        <tr><th>Activo</th><td th:text="${usuario.activo}"></td></tr>
+        <tr><th>Fecha Creación</th><td th:text="${usuario.fechaCreacion}"></td></tr>
+    </table>
+    <a class="btn btn-secondary" th:href="@{/usuarios}">Volver</a>
+</div>
+</html>
